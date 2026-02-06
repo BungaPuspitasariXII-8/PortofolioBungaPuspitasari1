@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bunga Puspitasari - Student Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&amp;family=Nunito:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    * {
+      font-family: 'Quicksand', 'Nunito', sans-serif;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    .gradient-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.4;
+      z-index: 0;
+    }
+    .skill-badge {
+      transition: all 0.3s ease;
+    }
+    .skill-badge:hover {
+      transform: translateY(-2px);
+    }
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #a1887f;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after {
+      width: 100%;
+    }
+    .achievement-card {
+      transition: all 0.3s ease;
+    }
+    .achievement-card:hover {
+      transform: translateX(8px);
+    }
+    .org-card {
+      transition: all 0.3s ease;
+    }
+    .org-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .float-animation {
+      animation: float 4s ease-in-out infinite;
+    }
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .fade-in-up {
+      animation: fadeInUp 0.6s ease-out forwards;
+    }
+    .carousel-slide {
+      backface-visibility: hidden;
+    }
+    .carousel-nav:focus {
+      outline: 2px solid #a1887f;
+      outline-offset: 2px;
+    }
+    .social-icon {
+      transition: all 0.3s ease;
+    }
+    .social-icon:hover {
+      transform: scale(1.15) rotate(-5deg);
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full bg-gradient-to-br from-amber-50 via-orange-50 to-stone-100">
+  <div id="app-wrapper" class="w-full h-full overflow-auto"><!-- Header -->
+   <header class="sticky top-0 z-50 backdrop-blur-md bg-amber-50/80 border-b border-amber-100">
+    <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+     <h1 id="header-name" class="text-2xl font-bold text-amber-900 tracking-wide">Bunga Puspitasari</h1>
+     <nav class="hidden md:flex items-center gap-8"><a href="#home" class="nav-link text-amber-800 font-medium hover:text-amber-600 transition-colors">Home</a> <a href="#about" class="nav-link text-amber-800 font-medium hover:text-amber-600 transition-colors">About</a> <a href="#skills" class="nav-link text-amber-800 font-medium hover:text-amber-600 transition-colors">Skills</a> <a href="#goals" class="nav-link text-amber-800 font-medium hover:text-amber-600 transition-colors">Goals</a> <a href="#achievements" class="nav-link text-amber-800 font-medium hover:text-amber-600 transition-colors">Achievements</a> <a href="#organization" class="nav-link text-amber-800 font-medium hover:text-amber-600 transition-colors">Organization</a> <a href="#contact" class="nav-link text-amber-800 font-medium hover:text-amber-600 transition-colors">Contact</a>
+     </nav><!-- Mobile menu button --> <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg hover:bg-amber-100 transition-colors">
+      <svg class="w-6 h-6 text-amber-800" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+      </svg></button>
+    </div><!-- Mobile menu -->
+    <div id="mobile-menu" class="hidden md:hidden px-6 pb-4">
+     <nav class="flex flex-col gap-3"><a href="#home" class="text-amber-800 font-medium py-2 hover:text-amber-600 transition-colors">Home</a> <a href="#about" class="text-amber-800 font-medium py-2 hover:text-amber-600 transition-colors">About</a> <a href="#skills" class="text-amber-800 font-medium py-2 hover:text-amber-600 transition-colors">Skills</a> <a href="#goals" class="text-amber-800 font-medium py-2 hover:text-amber-600 transition-colors">Goals</a> <a href="#achievements" class="text-amber-800 font-medium py-2 hover:text-amber-600 transition-colors">Achievements</a> <a href="#organization" class="text-amber-800 font-medium py-2 hover:text-amber-600 transition-colors">Organization</a> <a href="#contact" class="text-amber-800 font-medium py-2 hover:text-amber-600 transition-colors">Contact</a>
+     </nav>
+    </div>
+   </header><!-- Hero Section -->
+   <section id="home" class="relative min-h-screen flex items-center justify-center px-6 py-20 overflow-hidden"><!-- Decorative blobs -->
+    <div class="gradient-blob w-64 h-64 bg-amber-200 top-20 left-10"></div>
+    <div class="gradient-blob w-48 h-48 bg-orange-200 bottom-20 right-10"></div>
+    <div class="gradient-blob w-32 h-32 bg-stone-200 top-1/2 left-1/3"></div>
+    <div class="relative z-10 max-w-4xl mx-auto text-center"><!-- Profile Photo -->
+     <div class="float-animation mb-8 inline-block">
+      <div class="w-40 h-40 md:w-52 md:h-52 mx-auto rounded-full bg-gradient-to-br from-amber-200 to-orange-200 p-1 shadow-xl shadow-amber-200/50 overflow-hidden"><img src="https://i.ibb.co.com/PkGrrP4/Whats-App-Image-2026-02-06-at-16-44-35.jpg" alt="Bunga Puspitasari Profile Photo" loading="lazy" class="w-full h-full rounded-full object-cover">
+      </div>
+     </div>
+     <h2 id="hero-title" class="text-3xl md:text-5xl font-bold text-amber-900 mb-4 fade-in-up">12th Grade Student</h2>
+     <p id="hero-intro" class="text-lg md:text-xl text-amber-700 mb-8 max-w-2xl mx-auto leading-relaxed fade-in-up" style="animation-delay: 0.2s;">Hi! I'm Bunga Puspitasari. I love exploring social issues and learning Japanese. ✨</p>
+    </div>
+   </section><!-- About Section -->
+   <section id="about" class="relative px-6 py-24 bg-white/50">
+    <div class="max-w-4xl mx-auto">
+     <div class="text-center mb-12"><span class="inline-block px-4 py-2 bg-amber-100 text-amber-700 rounded-full text-sm font-medium mb-4">About Me</span>
+      <h3 class="text-3xl md:text-4xl font-bold text-amber-900">Tentang Saya 🌸</h3>
+     </div>
+     <div class="bg-white rounded-3xl p-8 md:p-12 shadow-xl shadow-amber-100/50 border border-amber-100">
+      <p id="about-text" class="text-amber-800 text-lg leading-relaxed">I love exploring new experiences. <span class="text-amber-600 font-medium">Saya selalu ingin belajar hal baru dan mengembangkan diri.</span> Curiosity drives me to try different things. I'm interested in social issues and learning languages like Japanese. 日本語を勉強しています！</p>
+     </div>
+    </div>
+   </section><!-- Skills Section -->
+   <section id="skills" class="relative px-6 py-24">
+    <div class="max-w-5xl mx-auto">
+     <div class="text-center mb-12"><span class="inline-block px-4 py-2 bg-orange-100 text-orange-700 rounded-full text-sm font-medium mb-4">My Skills</span>
+      <h3 class="text-3xl md:text-4xl font-bold text-amber-900">Keahlian 💪</h3>
+     </div>
+     <div class="grid md:grid-cols-2 gap-8"><!-- Soft Skills -->
+      <div class="bg-white rounded-3xl p-8 shadow-xl shadow-amber-100/50 border border-amber-100">
+       <div class="flex items-center gap-3 mb-6">
+        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-pink-100 to-rose-100 flex items-center justify-center">
+         <svg class="w-6 h-6 text-rose-500" fill="currentColor" viewbox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+         </svg>
+        </div>
+        <h4 class="text-xl font-bold text-amber-900">Soft Skills</h4>
+       </div>
+       <div class="space-y-4">
+        <div class="skill-badge flex items-center gap-3 p-3 bg-gradient-to-r from-amber-50 to-orange-50 rounded-xl"><span class="w-3 h-3 rounded-full bg-amber-400"></span> <span class="text-amber-800 font-medium">Time Management</span> <span class="text-amber-500 text-sm ml-auto">Manajemen waktu</span>
+        </div>
+        <div class="skill-badge flex items-center gap-3 p-3 bg-gradient-to-r from-amber-50 to-orange-50 rounded-xl"><span class="w-3 h-3 rounded-full bg-orange-400"></span> <span class="text-amber-800 font-medium">Good Communication</span> <span class="text-amber-500 text-sm ml-auto">Komunikasi baik</span>
+        </div>
+        <div class="skill-badge flex items-center gap-3 p-3 bg-gradient-to-r from-amber-50 to-orange-50 rounded-xl"><span class="w-3 h-3 rounded-full bg-rose-400"></span> <span class="text-amber-800 font-medium">Team Leadership</span> <span class="text-amber-500 text-sm ml-auto">Memimpin tim</span>
+        </div>
+        <div class="skill-badge flex items-center gap-3 p-3 bg-gradient-to-r from-amber-50 to-orange-50 rounded-xl"><span class="w-3 h-3 rounded-full bg-pink-400"></span> <span class="text-amber-800 font-medium">Critical Thinking</span> <span class="text-amber-500 text-sm ml-auto">Berpikir kritis</span>
+        </div>
+        <div class="skill-badge flex items-center gap-3 p-3 bg-gradient-to-r from-amber-50 to-orange-50 rounded-xl"><span class="w-3 h-3 rounded-full bg-amber-500"></span> <span class="text-amber-800 font-medium">Responsibility</span> <span class="text-amber-500 text-sm ml-auto">Bertanggung jawab</span>
+        </div>
+        <div class="skill-badge flex items-center gap-3 p-3 bg-gradient-to-r from-amber-50 to-orange-50 rounded-xl"><span class="w-3 h-3 rounded-full bg-orange-500"></span> <span class="text-amber-800 font-medium">Problem Solving</span> <span class="text-amber-500 text-sm ml-auto">Pemecahan masalah</span>
+        </div>
+       </div>
+      </div><!-- Hard Skills -->
+      <div class="bg-white rounded-3xl p-8 shadow-xl shadow-amber-100/50 border border-amber-100">
+       <div class="flex items-center gap-3 mb-6">
+        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-100 to-indigo-100 flex items-center justify-center">
+         <svg class="w-6 h-6 text-indigo-500" fill="currentColor" viewbox="0 0 24 24"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z" />
+         </svg>
+        </div>
+        <h4 class="text-xl font-bold text-amber-900">Hard Skills</h4>
+       </div>
+       <div class="space-y-4">
+        <div class="skill-badge p-4 bg-gradient-to-r from-stone-50 to-amber-50 rounded-xl">
+         <div class="flex items-center gap-3 mb-2"><span class="w-3 h-3 rounded-full bg-teal-400"></span> <span class="text-amber-800 font-medium">Canva Editing</span>
+         </div>
+         <div class="w-full bg-amber-100 rounded-full h-2">
+          <div class="bg-gradient-to-r from-teal-400 to-teal-500 h-2 rounded-full" style="width: 85%"></div>
+         </div>
+        </div>
+        <div class="skill-badge p-4 bg-gradient-to-r from-stone-50 to-amber-50 rounded-xl">
+         <div class="flex items-center gap-3 mb-2"><span class="w-3 h-3 rounded-full bg-violet-400"></span> <span class="text-amber-800 font-medium">Writing Skills</span>
+         </div>
+         <div class="w-full bg-amber-100 rounded-full h-2">
+          <div class="bg-gradient-to-r from-violet-400 to-violet-500 h-2 rounded-full" style="width: 90%"></div>
+         </div>
+        </div>
+        <div class="skill-badge p-4 bg-gradient-to-r from-stone-50 to-amber-50 rounded-xl">
+         <div class="flex items-center gap-3 mb-2"><span class="w-3 h-3 rounded-full bg-blue-400"></span> <span class="text-amber-800 font-medium">Microsoft Office</span>
+         </div>
+         <div class="w-full bg-amber-100 rounded-full h-2">
+          <div class="bg-gradient-to-r from-blue-400 to-blue-500 h-2 rounded-full" style="width: 80%"></div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Goals & Interests Section -->
+   <section id="goals" class="relative px-6 py-24 bg-gradient-to-br from-amber-100/50 to-orange-100/50">
+    <div class="max-w-5xl mx-auto">
+     <div class="text-center mb-12"><span class="inline-block px-4 py-2 bg-white text-amber-700 rounded-full text-sm font-medium mb-4">Dreams &amp; Passions</span>
+      <h3 class="text-3xl md:text-4xl font-bold text-amber-900">Tujuan &amp; Minat ��</h3>
+     </div>
+     <div class="grid md:grid-cols-2 gap-8"><!-- Goals -->
+      <div class="bg-white rounded-3xl p-8 shadow-xl shadow-amber-100/50 border border-amber-100">
+       <div class="flex items-center gap-3 mb-6">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-200 to-orange-200 flex items-center justify-center">
+         <svg class="w-7 h-7 text-amber-700" fill="currentColor" viewbox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z" />
+         </svg>
+        </div>
+        <div>
+         <h4 class="text-xl font-bold text-amber-900">Goals</h4>
+         <p class="text-amber-600 text-sm">Tujuan Pribadi</p>
+        </div>
+       </div>
+       <p id="goals-text" class="text-amber-800 leading-relaxed">I plan to continue my studies at a public university. <span class="font-medium text-amber-600">Saya tertarik berkuliah di jurusan Psikologi di UPI</span>, untuk nantinya menjadi psikolog di bidang industri dan organisasi. Alternatifnya, saya juga mempertimbangkan <span class="font-medium text-amber-600">jurusan Bahasa Jepang</span> untuk menjadi interpreter. 🎓</p>
+       <div class="mt-6 flex flex-wrap gap-2"><span class="px-3 py-1 bg-amber-100 text-amber-700 rounded-full text-sm">Psychology</span> <span class="px-3 py-1 bg-orange-100 text-orange-700 rounded-full text-sm">UPI</span> <span class="px-3 py-1 bg-rose-100 text-rose-700 rounded-full text-sm">日本語</span>
+       </div>
+      </div><!-- Interests -->
+      <div class="bg-white rounded-3xl p-8 shadow-xl shadow-amber-100/50 border border-amber-100">
+       <div class="flex items-center gap-3 mb-6">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-pink-200 to-rose-200 flex items-center justify-center">
+         <svg class="w-7 h-7 text-rose-600" fill="currentColor" viewbox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" />
+         </svg>
+        </div>
+        <div>
+         <h4 class="text-xl font-bold text-amber-900">Interests</h4>
+         <p class="text-amber-600 text-sm">Minat &amp; Hobi</p>
+        </div>
+       </div>
+       <p id="interests-text" class="text-amber-800 leading-relaxed">I am very interested in social issues and have a <span class="font-medium text-rose-500">high sense of empathy</span>. Saya juga menyukai bahasa dan budaya asing. My hobbies include <span class="font-medium text-amber-600">reading books</span> and <span class="font-medium text-amber-600">listening to music</span>. 📚🎵</p>
+       <div class="mt-6 flex flex-wrap gap-3">
+        <div class="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-rose-50 to-pink-50 rounded-full"><span class="text-xl">📖</span> <span class="text-amber-700 text-sm font-medium">Reading</span>
+        </div>
+        <div class="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-violet-50 to-purple-50 rounded-full"><span class="text-xl">🎵</span> <span class="text-amber-700 text-sm font-medium">Music</span>
+        </div>
+        <div class="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-amber-50 to-orange-50 rounded-full"><span class="text-xl">🌏</span> <span class="text-amber-700 text-sm font-medium">Languages</span>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Achievements Section -->
+   <section id="achievements" class="relative px-6 py-24 bg-white/50">
+    <div class="max-w-4xl mx-auto">
+     <div class="text-center mb-12"><span class="inline-block px-4 py-2 bg-amber-100 text-amber-700 rounded-full text-sm font-medium mb-4">Accomplishments</span>
+      <h3 class="text-3xl md:text-4xl font-bold text-amber-900">Prestasi 🏆</h3>
+     </div>
+     <div class="space-y-4"><!-- Achievement 1 -->
+      <div class="achievement-card bg-white rounded-2xl p-6 shadow-lg shadow-amber-100/50 border border-amber-100 flex items-center gap-4">
+       <div class="w-14 h-14 flex-shrink-0 rounded-xl bg-gradient-to-br from-yellow-300 to-amber-400 flex items-center justify-center shadow-lg shadow-amber-200/50"><span class="text-2xl">🥈</span>
+       </div>
+       <div>
+        <h5 class="font-bold text-amber-900">Juara 2 Lomba Cerdas Cermat</h5>
+        <p class="text-amber-600 text-sm">Siap-siap Aku Bisa - Tingkat Kabupaten (SD)</p>
+       </div>
+      </div><!-- Achievement 2 -->
+      <div class="achievement-card bg-white rounded-2xl p-6 shadow-lg shadow-amber-100/50 border border-amber-100 flex items-center gap-4">
+       <div class="w-14 h-14 flex-shrink-0 rounded-xl bg-gradient-to-br from-orange-200 to-orange-300 flex items-center justify-center shadow-lg shadow-orange-200/50"><span class="text-2xl">🎤</span>
+       </div>
+       <div>
+        <h5 class="font-bold text-amber-900">Peserta Lomba Pidato Cilik</h5>
+        <p class="text-amber-600 text-sm">Tingkat Kabupaten (SD)</p>
+       </div>
+      </div><!-- Achievement 3 -->
+      <div class="achievement-card bg-white rounded-2xl p-6 shadow-lg shadow-amber-100/50 border border-amber-100 flex items-center gap-4">
+       <div class="w-14 h-14 flex-shrink-0 rounded-xl bg-gradient-to-br from-rose-300 to-pink-400 flex items-center justify-center shadow-lg shadow-rose-200/50"><span class="text-2xl">🥈</span>
+       </div>
+       <div>
+        <h5 class="font-bold text-amber-900">Juara 2 Lomba Cerdas Cermat Bahasa Jepang</h5>
+        <p class="text-amber-600 text-sm">Tingkat Kota Bandung 🇯���</p>
+       </div>
+      </div><!-- Achievement 4 -->
+      <div class="achievement-card bg-white rounded-2xl p-6 shadow-lg shadow-amber-100/50 border border-amber-100 flex items-center gap-4">
+       <div class="w-14 h-14 flex-shrink-0 rounded-xl bg-gradient-to-br from-violet-300 to-purple-400 flex items-center justify-center shadow-lg shadow-violet-200/50"><span class="text-2xl">🥈</span>
+       </div>
+       <div>
+        <h5 class="font-bold text-amber-900">Juara 2 Lomba Cerdas Cermat Bahasa Jepang</h5>
+        <p class="text-amber-600 text-sm">Tingkat Provinsi Jawa Barat 🏅</p>
+       </div>
+      </div><!-- Achievement 5 -->
+      <div class="achievement-card bg-white rounded-2xl p-6 shadow-lg shadow-amber-100/50 border border-amber-100 flex items-center gap-4">
+       <div class="w-14 h-14 flex-shrink-0 rounded-xl bg-gradient-to-br from-teal-300 to-cyan-400 flex items-center justify-center shadow-lg shadow-teal-200/50"><span class="text-2xl">📊</span>
+       </div>
+       <div>
+        <h5 class="font-bold text-amber-900">Peserta OSN-K</h5>
+        <p class="text-amber-600 text-sm">Bidang Ekonomi</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Organization & Experience Section -->
+   <section id="organization" class="relative px-6 py-24 bg-gradient-to-br from-amber-100/50 to-orange-100/50">
+    <div class="max-w-4xl mx-auto">
+     <div class="text-center mb-12"><span class="inline-block px-4 py-2 bg-white text-amber-700 rounded-full text-sm font-medium mb-4">Leadership Experience</span>
+      <h3 class="text-3xl md:text-4xl font-bold text-amber-900">Pengalaman Organisasi 👥</h3>
+     </div>
+     <div class="grid md:grid-cols-2 gap-6"><!-- OSIS -->
+      <div class="org-card bg-white rounded-2xl p-6 shadow-lg shadow-amber-100/50 border border-amber-100">
+       <div class="flex items-center gap-3 mb-4">
+        <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-rose-200 to-pink-300 flex items-center justify-center"><span class="text-2xl">🎓</span>
+        </div>
+        <div>
+         <h4 class="font-bold text-amber-900">OSIS</h4>
+         <p class="text-amber-600 text-sm">Organisasi Siswa Intra Sekolah</p>
+        </div>
+       </div>
+       <p class="text-amber-800">Active member in Student Organization (SMP) - Berkontribusi dalam kegiatan sekolah dan kepemimpinan.</p>
+       <div class="mt-4 inline-block px-3 py-1 bg-rose-100 text-rose-700 rounded-full text-sm font-medium">
+        Middle School
+       </div>
+      </div><!-- MPK -->
+      <div class="org-card bg-white rounded-2xl p-6 shadow-lg shadow-amber-100/50 border border-amber-100">
+       <div class="flex items-center gap-3 mb-4">
+        <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-purple-200 to-indigo-300 flex items-center justify-center"><span class="text-2xl">📢</span>
+        </div>
+        <div>
+         <h4 class="font-bold text-amber-900">MPK</h4>
+         <p class="text-amber-600 text-sm">Majelis Permusyawaratan Kelas</p>
+        </div>
+       </div>
+       <p class="text-amber-800">Active member in Class Council (SMA) - Memimpin diskusi dan mengambil keputusan bersama kelas.</p>
+       <div class="mt-4 inline-block px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm font-medium">
+        High School
+       </div>
+      </div><!-- Karang Taruna -->
+      <div class="org-card bg-white rounded-2xl p-6 shadow-lg shadow-amber-100/50 border border-amber-100 md:col-span-2">
+       <div class="flex items-center gap-3 mb-4">
+        <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-emerald-200 to-teal-300 flex items-center justify-center"><span class="text-2xl">🤝</span>
+        </div>
+        <div>
+         <h4 class="font-bold text-amber-900">Karang Taruna</h4>
+         <p class="text-amber-600 text-sm">Youth Organization di Lingkungan</p>
+        </div>
+       </div>
+       <p class="text-amber-800">Active member in Community Youth Organization - Turut serta dalam program sosial dan pemberdayaan masyarakat.</p>
+       <div class="mt-4 inline-block px-3 py-1 bg-emerald-100 text-emerald-700 rounded-full text-sm font-medium">
+        Community
+       </div>
+      </div>
+     </div><!-- Organization Values -->
+     <div class="mt-12 bg-white rounded-2xl p-8 shadow-lg shadow-amber-100/50 border border-amber-100">
+      <h4 class="text-xl font-bold text-amber-900 mb-6">What I've Learned / Apa yang Saya Pelajari</h4>
+      <div class="grid md:grid-cols-2 gap-4">
+       <div class="flex items-start gap-3"><span class="text-2xl">💡</span>
+        <div>
+         <p class="font-semibold text-amber-900">Teamwork &amp; Collaboration</p>
+         <p class="text-sm text-amber-600">Bekerja sama dalam mencapai tujuan bersama</p>
+        </div>
+       </div>
+       <div class="flex items-start gap-3"><span class="text-2xl">🎯</span>
+        <div>
+         <p class="font-semibold text-amber-900">Goal Setting &amp; Planning</p>
+         <p class="text-sm text-amber-600">Merencanakan dan melaksanakan program efektif</p>
+        </div>
+       </div>
+       <div class="flex items-start gap-3"><span class="text-2xl">👂</span>
+        <div>
+         <p class="font-semibold text-amber-900">Active Listening</p>
+         <p class="text-sm text-amber-600">Mendengarkan perspektif dan ide orang lain</p>
+        </div>
+       </div>
+       <div class="flex items-start gap-3"><span class="text-2xl">📍</span>
+        <div>
+         <p class="font-semibold text-amber-900">Social Responsibility</p>
+         <p class="text-sm text-amber-600">Berkontribusi untuk kehidupan bermasyarakat</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Contact Section -->
+   <section id="contact" class="relative px-6 py-24 bg-white/50">
+    <div class="max-w-4xl mx-auto">
+     <div class="text-center mb-12"><span class="inline-block px-4 py-2 bg-amber-100 text-amber-700 rounded-full text-sm font-medium mb-4">Get In Touch</span>
+      <h3 class="text-3xl md:text-4xl font-bold text-amber-900">Kontak 💌</h3>
+      <p class="text-amber-700 mt-4 text-lg">Hubungi saya melalui email atau media sosial!</p>
+     </div>
+     <div class="grid md:grid-cols-2 gap-8"><!-- Email Contact -->
+      <div class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-3xl p-8 shadow-xl shadow-amber-100/50 border border-amber-100">
+       <div class="flex items-center gap-3 mb-6">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-orange-300 to-amber-400 flex items-center justify-center shadow-lg shadow-orange-200/50">
+         <svg class="w-8 h-8 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+         </svg>
+        </div>
+        <div>
+         <h4 class="text-xl font-bold text-amber-900">Email</h4>
+         <p class="text-amber-600 text-sm">Feel free to reach out! 📧</p>
+        </div>
+       </div><a id="email-link" href="mailto:Puspitasaribunga23@gmail.com" class="inline-flex items-center gap-2 px-6 py-3 bg-white text-amber-700 font-semibold rounded-full hover:bg-amber-50 hover:shadow-lg transition-all duration-300 border border-amber-200"> <span id="email-text">Puspitasaribunga23@gmail.com</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+        </svg></a>
+      </div><!-- Social Media Contact -->
+      <div class="bg-gradient-to-br from-rose-50 to-pink-50 rounded-3xl p-8 shadow-xl shadow-rose-100/50 border border-rose-100">
+       <div class="flex items-center gap-3 mb-6">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-pink-300 to-rose-400 flex items-center justify-center shadow-lg shadow-rose-200/50">
+         <svg class="w-8 h-8 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.07 1.645.07 4.849 0 3.205-.012 3.584-.07 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.057-1.645.069-4.849.069-3.204 0-3.584-.012-4.849-.069-3.259-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zM5.838 12a6.162 6.162 0 1112.324 0 6.162 6.162 0 01-12.324 0zM12 16a4 4 0 110-8 4 4 0 010 8zm4.965-10.322a1.44 1.44 0 110-2.881 1.44 1.44 0 010 2.881z" />
+         </svg>
+        </div>
+        <div>
+         <h4 class="text-xl font-bold text-amber-900">Instagram</h4>
+         <p class="text-amber-600 text-sm">Follow me on social media! 📱</p>
+        </div>
+       </div><a id="instagram-link" href="https://instagram.com/dy23b_nga" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 bg-white text-rose-700 font-semibold rounded-full hover:bg-rose-50 hover:shadow-lg transition-all duration-300 border border-rose-200"> <span id="instagram-text">@dy23b_nga</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+        </svg></a>
+      </div>
+     </div><!-- Contact Message -->
+     <div class="mt-12 bg-gradient-to-r from-amber-100 to-orange-100 rounded-3xl p-8 shadow-lg shadow-amber-100/50 border border-amber-200 text-center">
+      <h4 class="text-2xl font-bold text-amber-900 mb-4">Let's Connect! 🌟</h4>
+      <p class="text-amber-800 text-lg leading-relaxed">Saya senang berbincang tentang peluang baru, ide-ide menarik, dan kolaborasi. Jangan ragu untuk menghubungi saya! <span class="block mt-2 text-amber-600 font-medium">I look forward to hearing from you! ✨</span></p>
+     </div>
+    </div>
+   </section><!-- Footer -->
+   <footer class="px-6 py-12 bg-gradient-to-r from-amber-100 to-orange-100 border-t border-amber-200">
+    <div class="max-w-4xl mx-auto">
+     <div class="flex flex-col items-center gap-6 mb-8">
+      <div class="w-16 h-16 rounded-full bg-gradient-to-br from-amber-200 to-orange-200 flex items-center justify-center"><span class="text-3xl">🌸</span>
+      </div>
+      <div class="text-center">
+       <h4 class="text-xl font-bold text-amber-900 mb-2">Bunga Puspitasari</h4>
+       <p class="text-amber-700 mb-2">Thank you for visiting my portfolio! ✨</p><!-- Social Links in Footer -->
+       <div class="flex justify-center gap-4 mb-4"><a href="https://instagram.com/dy23b_nga" target="_blank" rel="noopener noreferrer" class="social-icon w-10 h-10 rounded-full bg-white text-rose-500 flex items-center justify-center hover:shadow-lg transition-all">
+         <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.07 1.645.07 4.849 0 3.205-.012 3.584-.07 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.057-1.645.069-4.849.069-3.204 0-3.584-.012-4.849-.069-3.259-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073z" />
+         </svg></a> <a href="mailto:Puspitasaribunga23@gmail.com" class="social-icon w-10 h-10 rounded-full bg-white text-orange-500 flex items-center justify-center hover:shadow-lg transition-all">
+         <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+         </svg></a>
+       </div>
+      </div>
+     </div>
+     <div class="border-t border-amber-200 pt-6 text-center">
+      <p class="text-amber-600 text-sm mb-2">© 2024 Bunga Puspitasari. All rights reserved.</p>
+      <p class="text-amber-500 text-xs">Made with 💛 and lots of curiosity ✨</p>
+     </div>
+    </div>
+   </footer>
+  </div>
+  <script>
+    const defaultConfig = {
+      student_name: 'Bunga Puspitasari',
+      hero_title: '12th Grade Student',
+      hero_intro: "Hi! I'm Bunga Puspitasari. I love exploring social issues and learning Japanese. ✨",
+      about_text: "I love exploring new experiences. <span class='text-amber-600 font-medium'>Saya selalu ingin belajar hal baru dan mengembangkan diri.</span> Curiosity drives me to try different things. I'm interested in social issues and learning languages like Japanese. 日本語を勉強しています！",
+      goals_text: "I plan to continue my studies at a public university. <span class='font-medium text-amber-600'>Saya tertarik berkuliah di jurusan Psikologi di UPI</span>, untuk nantinya menjadi psikolog di bidang industri dan organisasi. Alternatifnya, saya juga mempertimbangkan <span class='font-medium text-amber-600'>jurusan Bahasa Jepang</span> untuk menjadi interpreter. 🎓",
+      interests_text: "I am very interested in social issues and have a <span class='font-medium text-rose-500'>high sense of empathy</span>. Saya juga menyukai bahasa dan budaya asing. My hobbies include <span class='font-medium text-amber-600'>reading books</span> and <span class='font-medium text-amber-600'>listening to music</span>. 📚🎵",
+      email: 'Puspitasaribunga23@gmail.com',
+      instagram: '@dy23b_nga',
+      background_color: '#fffbeb',
+      surface_color: '#ffffff',
+      text_color: '#78350f',
+      primary_action_color: '#f59e0b',
+      secondary_action_color: '#d97706',
+      font_family: 'Quicksand',
+      font_size: 16
+    };
+
+    let config = { ...defaultConfig };
+
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Close mobile menu when clicking a link
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // Carousel functionality
+    let currentSlide = 0;
+    const totalSlides = 5;
+    const slides = document.querySelectorAll('.carousel-slide');
+    const dots = document.querySelectorAll('.carousel-dot');
+
+    function showSlide(n) {
+      slides.forEach(slide => slide.classList.remove('opacity-100'));
+      slides.forEach(slide => slide.classList.add('opacity-0'));
+      slides[n].classList.remove('opacity-0');
+      slides[n].classList.add('opacity-100');
+
+      dots.forEach(dot => {
+        dot.classList.remove('bg-amber-400');
+        dot.classList.add('bg-amber-200');
+      });
+      dots[n].classList.remove('bg-amber-200');
+      dots[n].classList.add('bg-amber-400');
+
+      document.getElementById('current-slide').textContent = n + 1;
+    }
+
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % totalSlides;
+      showSlide(currentSlide);
+    }
+
+    function prevSlide() {
+      currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+      showSlide(currentSlide);
+    }
+
+    // Event listeners for carousel buttons
+    document.getElementById('next-slide').addEventListener('click', nextSlide);
+    document.getElementById('prev-slide').addEventListener('click', prevSlide);
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') nextSlide();
+      if (e.key === 'ArrowLeft') prevSlide();
+    });
+
+    // Dot navigation
+    dots.forEach((dot, index) => {
+      dot.addEventListener('click', () => {
+        currentSlide = index;
+        showSlide(currentSlide);
+      });
+    });
+
+    // Auto-advance carousel every 6 seconds
+    setInterval(() => {
+      nextSlide();
+    }, 6000);
+
+    async function onConfigChange(cfg) {
+      config = { ...defaultConfig, ...cfg };
+      
+      // Update text content
+      document.getElementById('header-name').textContent = config.student_name || defaultConfig.student_name;
+      document.getElementById('hero-title').textContent = config.hero_title || defaultConfig.hero_title;
+      document.getElementById('hero-intro').textContent = config.hero_intro || defaultConfig.hero_intro;
+      document.getElementById('about-text').innerHTML = config.about_text || defaultConfig.about_text;
+      document.getElementById('goals-text').innerHTML = config.goals_text || defaultConfig.goals_text;
+      document.getElementById('interests-text').innerHTML = config.interests_text || defaultConfig.interests_text;
+      
+      // Update contact info
+      const email = config.email || defaultConfig.email;
+      const instagram = config.instagram || defaultConfig.instagram;
+      
+      document.getElementById('email-text').textContent = email;
+      document.getElementById('email-link').href = `mailto:${email}`;
+      
+      document.getElementById('instagram-text').textContent = instagram;
+      document.getElementById('instagram-link').href = `https://instagram.com/${instagram.replace('@', '')}`;
+      
+      // Apply font
+      const fontFamily = config.font_family || defaultConfig.font_family;
+      document.body.style.fontFamily = `${fontFamily}, Nunito, sans-serif`;
+      
+      // Apply font size scaling
+      const baseSize = config.font_size || defaultConfig.font_size;
+      document.documentElement.style.fontSize = `${baseSize}px`;
+    }
+
+    function mapToCapabilities(cfg) {
+      return {
+        recolorables: [
+          {
+            get: () => cfg.background_color || defaultConfig.background_color,
+            set: (value) => {
+              cfg.background_color = value;
+              window.elementSdk.setConfig({ background_color: value });
+            }
+          },
+          {
+            get: () => cfg.surface_color || defaultConfig.surface_color,
+            set: (value) => {
+              cfg.surface_color = value;
+              window.elementSdk.setConfig({ surface_color: value });
+            }
+          },
+          {
+            get: () => cfg.text_color || defaultConfig.text_color,
+            set: (value) => {
+              cfg.text_color = value;
+              window.elementSdk.setConfig({ text_color: value });
+            }
+          },
+          {
+            get: () => cfg.primary_action_color || defaultConfig.primary_action_color,
+            set: (value) => {
+              cfg.primary_action_color = value;
+              window.elementSdk.setConfig({ primary_action_color: value });
+            }
+          },
+          {
+            get: () => cfg.secondary_action_color || defaultConfig.secondary_action_color,
+            set: (value) => {
+              cfg.secondary_action_color = value;
+              window.elementSdk.setConfig({ secondary_action_color: value });
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => cfg.font_family || defaultConfig.font_family,
+          set: (value) => {
+            cfg.font_family = value;
+            window.elementSdk.setConfig({ font_family: value });
+          }
+        },
+        fontSizeable: {
+          get: () => cfg.font_size || defaultConfig.font_size,
+          set: (value) => {
+            cfg.font_size = value;
+            window.elementSdk.setConfig({ font_size: value });
+          }
+        }
+      };
+    }
+
+    function mapToEditPanelValues(cfg) {
+      return new Map([
+        ['student_name', cfg.student_name || defaultConfig.student_name],
+        ['hero_title', cfg.hero_title || defaultConfig.hero_title],
+        ['hero_intro', cfg.hero_intro || defaultConfig.hero_intro],
+        ['about_text', cfg.about_text || defaultConfig.about_text],
+        ['goals_text', cfg.goals_text || defaultConfig.goals_text],
+        ['interests_text', cfg.interests_text || defaultConfig.interests_text],
+        ['email', cfg.email || defaultConfig.email],
+        ['instagram', cfg.instagram || defaultConfig.instagram]
+      ]);
+    }
+
+    // Initialize Element SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    } else {
+      onConfigChange(defaultConfig);
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c99cbd39064fdf0',t:'MTc3MDM3MTk4MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
